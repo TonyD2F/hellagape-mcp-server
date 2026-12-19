@@ -1,9 +1,9 @@
 # Hellagape MCP Server
 
-The Model Context Protocol (MCP) server that gives AI agents controlled,
-authenticated access to **[Hellagape](https://hellagape.com)** — a free
-online tools site with 1,500+ browser-based tools (converters, calculators,
-PDF/image/video utilities, and more) at <https://hellagape.com>.
+The Model Context Protocol (MCP) server that gives AI agents authenticated
+access to **[Hellagape](https://hellagape.com)**, a site with
+1,500+ tools that run in the browser: converters, calculators, and
+PDF/image/video utilities. Live site: <https://hellagape.com>.
 
 - **Live endpoint:** `https://hellagape.com/api/mcp.php`
 - **Transport:** Streamable HTTP, JSON-RPC 2.0, MCP protocol `2025-03-26`
@@ -18,8 +18,8 @@ PDF/image/video utilities, and more) at <https://hellagape.com>.
 
 This repository is the standalone packaging of the exact server code running
 on [hellagape.com](https://hellagape.com), extracted from the site's own
-codebase (`public/api/mcp.php` plus its shared helpers) so it can be read,
-audited, and self-hosted.
+codebase (`public/api/mcp.php` plus its shared helpers). Anyone can read
+the code or run their own copy.
 
 ## Tools (11)
 
@@ -76,7 +76,7 @@ byte-for-byte the code running on hellagape.com and their relative
    reachable at `https://your-host/api/mcp.php` (any path works; keep the
    `api/` + `admin/` relative layout).
 2. Copy `public/admin/config.sample.php` to `public/admin/config.php`
-   (git-ignored — never commit it). Because that file sits inside the
+   (git-ignored; never commit it). Because that file sits inside the
    served tree, add a server deny rule for it as defense in depth
    (Apache: `<Files "config.php"> Require all denied </Files>` in
    `public/admin/.htaccess`; nginx: `location = /admin/config.php { deny all; }`)
@@ -105,8 +105,8 @@ byte-for-byte the code running on hellagape.com and their relative
 
 ### What a fresh install does and doesn't do
 
-Be aware of exactly what this package is: it is Hellagape's site-control
-server, not a generic MCP framework.
+This package is Hellagape's site-control server. It is not a generic MCP
+framework.
 
 - **Works standalone:** the full MCP transport, bearer-token auth and
   throttling, token generate/rotate/revoke, `settings_get`,
@@ -124,7 +124,7 @@ server, not a generic MCP framework.
 - **Not included:** the rest of the Hellagape admin (login, routing,
   other pages) and the analytics collector. `settings.php` is included
   as the reference implementation of the token UI; it expects the full
-  admin shell around it and will not run by itself — use
+  admin shell around it and will not run by itself. Use
   `bin/mcp-token.php` for token management in a standalone install.
 - Nothing here creates a token implicitly: until you generate one, every
   request gets a generic `401`.
@@ -194,13 +194,13 @@ Without a token this returns `401`; a plain `GET` returns `405`.
   `Origin` must be exactly `https://<site host>` (DNS-rebinding guard;
   real MCP clients send no `Origin`). No PHP session, no cookies.
 - **No secrets returned:** `settings_get` / `site_status` report only
-  whether values are set — never the report email address or token hash.
+  whether values are set, never the report email address or token hash.
   All SQL is bound; limits/days are clamped integers; `LIKE` patterns are
   escaped; visitor hashes are never returned.
 - **The token is the whole credential:** whoever holds it can read reports
   (including visitor messages and reply emails), resolve/delete resolved
-  reports, and change the report email. There are no read-only tokens —
-  treat it like an admin password, serve it over HTTPS only, and rotate
+  reports, and change the report email. There are no read-only tokens.
+  Treat it like an admin password, serve it over HTTPS only, and rotate
   immediately if it ever appears in a chat, screenshot, repo, or log.
 - **Audit is deliberately simple:** `mcp_last_used_at` / `mcp_last_tool`
   in `hg_settings`, stamped only for a validated `tools/call` and
@@ -221,11 +221,11 @@ npx vitest run tests/mcp-endpoint-2026-12-18.test.ts
 
 ## About Hellagape
 
-[Hellagape](https://hellagape.com) is a free collection of 1,500+ online
-tools that run in your browser — PDF, image, video, audio, text, developer,
-and calculator utilities with no sign-up. This MCP server is how AI agents
-help operate the site: checking visitor reports, reading analytics, and
-searching the tool catalogue at <https://hellagape.com>.
+[Hellagape](https://hellagape.com) has 1,500+ tools that run in your
+browser with no sign-up, covering PDF, image, video, audio, text,
+developer, and calculator work. Agents use this MCP server to check
+visitor reports, read analytics, and search the tool catalogue at
+<https://hellagape.com>.
 
 ## License
 
