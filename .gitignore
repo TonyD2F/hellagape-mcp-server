@@ -1,0 +1,20 @@
+# Real configuration and secrets — never commit
+public/admin/config.php
+config.php
+.env
+.env.*
+*.token
+*token*.txt
+.envrc
+opencode.json
+*.sql
+
+# Logs and runtime state
+*.log
+logs/
+
+# Local tooling / OS
+node_modules/
+.DS_Store
+
+.vite/

@@ -1,0 +1,1 @@
+{"description":"Hellagape MCP server — site control tools for https://hellagape.com over Streamable HTTP (Bearer auth).","devDependencies":{"vitest":"4.1.12"},"name":"hellagape-mcp-server","private":true,"scripts":{"test":"vitest run tests/"}}
